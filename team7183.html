@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <meta name="description" content="The robotics journey, leadership, and team contributions of Oliver Tewalt with FRC Team 7183 W.A.R.">
+  <title>Oliver Tewalt | 7183 W.A.R.</title>
+  <style>
+    :root {
+      --bg: #101214;
+      --panel: #191d20;
+      --panel-2: #202529;
+      --text: #f2f3f4;
+      --muted: #a8afb4;
+      --red: #f04444;
+      --red-dark: #a9272d;
+      --line: rgba(255,255,255,.11);
+      --steel: #68727a;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 5%, rgba(240,68,68,.12), transparent 34rem),
+        linear-gradient(135deg, rgba(255,255,255,.025) 25%, transparent 25%) 0 0 / 8px 8px,
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0; border-bottom: 1px solid var(--line);
+      text-transform: uppercase; letter-spacing: .13em; font-size: .76rem;
+      color: var(--muted);
+    }
+    .team-mark { display: flex; align-items: center; gap: 16px; font-weight: 850; color: var(--text); }
+    .team-logo { width: 64px; height: 64px; object-fit: contain; flex: 0 0 auto; }
+    .team-mark span { line-height: 1.35; }
+    .topbar a { text-decoration: none; }
+    .topbar .back { transition: color .2s ease; }
+    .topbar .back:hover { color: white; }
+
+    .hero { padding: clamp(64px, 10vw, 118px) 0 76px; position: relative; overflow: hidden; }
+    .hero::after {
+      content: "7183"; position: absolute; right: -20px; top: 35px;
+      font-size: clamp(9rem, 25vw, 21rem); line-height: 1; font-weight: 950;
+      letter-spacing: -.1em; color: rgba(255,255,255,.025); pointer-events: none;
+    }
+    .eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--red);
+      text-transform: uppercase; letter-spacing: .2em; font-weight: 800; font-size: .75rem;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--red); }
+    h1 {
+      margin: 18px 0 12px; font-size: clamp(3.3rem, 8vw, 6.8rem);
+      line-height: .94; letter-spacing: -.075em; font-weight: 900; position: relative; z-index: 1;
+    }
+    h1 span { color: var(--red); }
+    .role {
+      display: inline-block; margin: 20px 0 0; padding: 10px 15px;
+      border-left: 3px solid var(--red); background: rgba(240,68,68,.09);
+      color: #f2f3f4; font-size: clamp(1.15rem, 2.5vw, 1.65rem);
+      font-weight: 800; letter-spacing: -.025em;
+    }
+    .section-note { color: #c5cbd0; max-width: 390px; font-size: .9rem; }
+    .hero-copy { max-width: 650px; margin-top: 28px; color: var(--muted); font-size: 1.05rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .pill {
+      border: 1px solid var(--line); background: rgba(255,255,255,.035);
+      padding: 8px 13px; border-radius: 3px; color: #dce0e2;
+      font-size: .78rem; letter-spacing: .07em; text-transform: uppercase;
+    }
+    .pill strong { color: white; }
+
+    .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--line); border: 1px solid var(--line); margin: 0 0 90px;
+    }
+    .stat { background: #15191c; padding: 25px clamp(16px, 3vw, 32px); }
+    .stat b { display: block; color: var(--red); font-size: clamp(1.65rem, 3.5vw, 2.35rem); line-height: 1.1; letter-spacing: -.045em; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: .77rem; text-transform: uppercase; letter-spacing: .12em; }
+
+    section { padding: 0 0 90px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-kicker { color: var(--red); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .2em; }
+    h2 { margin: 7px 0 0; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.05; letter-spacing: -.055em; }
+    .section-note { color: var(--muted); max-width: 390px; font-size: .9rem; }
+
+    .timeline { position: relative; display: grid; gap: 16px; }
+    .timeline::before { content: ""; position: absolute; left: 17px; top: 25px; bottom: 25px; width: 1px; background: linear-gradient(var(--red), var(--line)); }
+    .entry { display: grid; grid-template-columns: 36px 1fr; gap: 20px; position: relative; }
+    .node { width: 11px; height: 11px; margin: 25px 0 0 12px; background: var(--red); border: 3px solid #101214; outline: 1px solid var(--red); border-radius: 50%; z-index: 1; }
+    .entry-card {
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)), var(--panel);
+      border: 1px solid var(--line); padding: clamp(20px, 3vw, 30px);
+      position: relative; overflow: hidden;
+    }
+    .entry-card::after { content: ""; position: absolute; right: 0; top: 0; width: 4px; height: 100%; background: var(--red); opacity: .8; }
+    .entry-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; }
+    .entry-year { color: var(--red); font-size: .74rem; text-transform: uppercase; letter-spacing: .15em; font-weight: 800; }
+    .entry-tag { color: #aeb6bb; border: 1px solid var(--line); padding: 4px 9px; font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; }
+    h3 { margin: 9px 0 10px; font-size: 1.35rem; letter-spacing: -.025em; }
+    .entry-card p { margin: 0; color: var(--muted); max-width: 850px; }
+    .entry-card ul { margin: 17px 0 0; padding-left: 19px; color: #d4d9dc; display: grid; gap: 7px; }
+    .entry-card li::marker { color: var(--red); }
+
+    .impact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .impact {
+      min-height: 190px; padding: 26px; background: var(--panel);
+      border: 1px solid var(--line); position: relative; overflow: hidden;
+    }
+    .impact .number { color: var(--red); font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 900; line-height: 1; letter-spacing: -.07em; }
+    .impact h3 { margin: 16px 0 6px; }
+    .impact p { color: var(--muted); margin: 0; font-size: .92rem; }
+    .impact::after { content: ""; position: absolute; width: 120px; height: 120px; border: 1px solid rgba(255,255,255,.06); transform: rotate(45deg); right: -55px; bottom: -65px; }
+
+    .scope {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    }
+    .scope-card { background: var(--panel); border: 1px solid var(--line); padding: 25px; }
+    .scope-card h3 { display: flex; align-items: center; gap: 10px; }
+    .scope-card h3::before { content: ""; width: 8px; height: 8px; background: var(--red); transform: rotate(45deg); }
+    .scope-card p { margin: 0; color: var(--muted); }
+
+    .closing {
+      margin-bottom: 70px; padding: clamp(28px, 5vw, 48px);
+      background: linear-gradient(110deg, rgba(240,68,68,.16), transparent 70%), var(--panel);
+      border: 1px solid rgba(240,68,68,.28); position: relative;
+    }
+    .closing-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .closing-copy { flex: 1 1 auto; }
+    .closing p { margin: 12px 0 0; max-width: 740px; color: #c4cbd0; }
+    .team-link {
+      display: grid; place-items: center; flex: 0 0 164px; min-height: 142px;
+      padding: 18px; border: 1px solid rgba(240,68,68,.55);
+      background: rgba(240,68,68,.1); color: #fff; text-align: center;
+      text-decoration: none; text-transform: uppercase; letter-spacing: .08em;
+      font-size: .82rem; font-weight: 850; line-height: 1.45;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .team-link:hover { background: rgba(240,68,68,.2); transform: translateY(-3px); }
+    .team-link span { display: block; color: var(--red); font-size: .68rem; margin-top: 8px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 35px; color: #858e94; font-size: .76rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; text-transform: uppercase; letter-spacing: .1em; }
+
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .topbar { font-size: .65rem; }
+      .team-logo { width: 48px; height: 48px; }
+      .team-mark { gap: 10px; }
+      .stats { grid-template-columns: 1fr; margin-bottom: 70px; }
+      .stat { padding: 19px 22px; }
+      .section-head { display: block; }
+      .section-note { margin-top: 13px; }
+      .impact-grid, .scope { grid-template-columns: 1fr; }
+      .closing-inner { align-items: stretch; flex-direction: column; }
+      .team-link { flex-basis: auto; min-height: 92px; }
+      .hero { padding-top: 65px; }
+      .hero::after { top: 70px; right: -10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="topbar" aria-label="Page navigation">
+      <a class="team-mark" href="#top"><img class="team-logo" src="Main Logo #2.png" alt="WAR Team 7183 logo"><span>FRC Team 7183 W.A.R.</span></a>
+      <a class="back" href="#journey">Explore my role&nbsp; ↘</a>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="eyebrow">FIRST Robotics Competition · 7183 W.A.R.</div>
+      <h1>Oliver <span>Tewalt.</span></h1>
+      <p class="role">President of 7183 W.A.R.</p>
+      <p class="hero-copy">
+        From early robotics programs to helping lead a high-school FRC team, my experience has grown across
+        mechanical work, media production, outreach, and team leadership. This is a look at the work,
+        people, and projects that have shaped my time with 7183 W.A.R.
+      </p>
+      <div class="hero-meta">
+        <span class="pill"><strong>Joined:</strong>&nbsp; 2024</span>
+        <span class="pill"><strong>Role:</strong>&nbsp; President</span>
+        <span class="pill"><strong>Focus:</strong>&nbsp; Build · Create · Lead</span>
+      </div>
+    </header>
+
+    <div class="stats" aria-label="Experience highlights">
+      <div class="stat"><b>2024</b><span>Joined 7183 W.A.R.</span></div>
+      <div class="stat"><b>95%</b><span>Presidential election vote</span></div>
+      <div class="stat"><b>3×</b><span>Social following growth in one build season</span></div>
+    </div>
+
+    <main>
+      <section id="journey">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">The progression</div>
+            <h2>My robotics journey.</h2>
+          </div>
+          <p class="section-note">A growing role in the team, from learning the fundamentals to helping set its direction.</p>
+        </div>
+
+        <div class="timeline">
+          <article class="entry">
+            <span class="node" aria-hidden="true"></span>
+            <div class="entry-card">
+              <div class="entry-top"><span class="entry-year">Before high school · Early experience</span><span class="entry-tag">Foundations</span></div>
+              <h3>Learning robotics, long before FRC</h3>
+              <p>My interest in robotics started before high school through elementary- and middle-school robotics camps and programs.</p>
+              <ul>
+                <li>Participated in robotics camps and introductory engineering activities.</li>
+                <li>Gained early exposure to VEX robotics and LEGO Education systems.</li>
+                <li>In eighth grade, began attending FRC events as a spectator and seeing the competition environment firsthand.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <span class="node" aria-hidden="true"></span>
+            <div class="entry-card">
+              <div class="entry-top"><span class="entry-year">2024 · First year</span><span class="entry-tag">Mechanical</span></div>
+              <h3>Joining 7183 W.A.R.</h3>
+              <p>I joined 7183 W.A.R. at the start of high school and began as a member of the mechanical committee, learning 7183 W.A.R.'s build process and contributing to the robot.</p>
+            </div>
+          </article>
+
+          <article class="entry">
+            <span class="node" aria-hidden="true"></span>
+            <div class="entry-card">
+              <div class="entry-top"><span class="entry-year">Second year · Mechanical training initiative</span><span class="entry-tag">Training &amp; Development</span></div>
+              <h3>Building a stronger mechanical foundation</h3>
+              <p>Alongside our previous workshop manager, I helped start a mechanical training committee. Although the initiative ran for a couple of months, we worked to make technical learning more structured and accessible.</p>
+              <ul>
+                <li>Organized quizzes covering mechanical tasks, tools, and parts.</li>
+                <li>Helped develop the training content and create presentations.</li>
+                <li>Helped teach and reinforce foundational mechanical knowledge.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <span class="node" aria-hidden="true"></span>
+            <div class="entry-card">
+              <div class="entry-top"><span class="entry-year">Second year · Media Manager &amp; Outreach Executive</span><span class="entry-tag">Creative Leadership</span></div>
+              <h3>Growing the team's public presence</h3>
+              <p>I stepped into the Media Manager position, led the media committee, and took on outreach responsibilities before the team had a dedicated role for them.</p>
+              <ul>
+                <li>More than tripled 7183 W.A.R.'s social-media follower count during a single build season.</li>
+                <li>Produced videos that reached approximately 35,000 and 18,000 views, setting new team viewership benchmarks.</li>
+                <li>Created team recaps, sponsorship thank-you videos, promotional content, and other media.</li>
+                <li>Led the development of merchandise, including Pokémon-themed cards, pins, and wristbands.</li>
+                <li>Coordinated directly with brands, sponsors, other robotics teams, and school clubs.</li>
+                <li>Helped shape and present 7183 W.A.R.'s brand, including distributing sponsorship packets and representing the team at its pit booth.</li>
+                <li>Spent competition days engaging visitors and sharing the team's work, reaching an estimated 8,000 people across outreach interactions.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="entry">
+            <span class="node" aria-hidden="true"></span>
+            <div class="entry-card">
+              <div class="entry-top"><span class="entry-year">May 2026 · Elected President</span><span class="entry-tag">Team Leadership</span></div>
+              <h3>Taking on the presidency</h3>
+              <p>In May 2026, I was elected President of 7183 W.A.R. with 95% of the vote. Since then, my focus has shifted toward supporting the entire organization and helping the team move forward together.</p>
+              <ul>
+                <li>Oversee technical and non-technical team functions.</li>
+                <li>Develop team presentations and leadership materials.</li>
+                <li>Host interviews and participate in presidential meetings at school.</li>
+                <li>Help guide team planning, communication, and coordination.</li>
+                <li>Continue contributing to the mechanical committee for a third year.</li>
+                <li>Remain involved with outreach and media, including appearing in the team's sponsorship thank-you video.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="impact">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Selected results</div>
+            <h2>Work with reach.</h2>
+          </div>
+          <p class="section-note">A few measurable highlights from media, outreach, and team leadership.</p>
+        </div>
+        <div class="impact-grid">
+          <article class="impact">
+            <div class="number">3×</div>
+            <h3>Audience growth</h3>
+            <p>More than tripled the team's social-media following over one build season while leading the media committee.</p>
+          </article>
+          <article class="impact">
+            <div class="number">35,000</div>
+            <h3>Top video viewership</h3>
+            <p>Produced a team video that reached approximately 35,000 views, alongside another reaching approximately 18,000.</p>
+          </article>
+          <article class="impact">
+            <div class="number">95%</div>
+            <h3>Election result</h3>
+            <p>Elected Team President in May 2026 with 95% of the vote.</p>
+          </article>
+          <article class="impact">
+            <div class="number">8,000</div>
+            <h3>Outreach conversations</h3>
+            <p>Estimated number of people reached through pit-booth conversations and competition-day outreach.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="responsibilities">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Beyond a single role</div>
+            <h2>Where I contribute.</h2>
+          </div>
+        </div>
+        <div class="scope">
+          <article class="scope-card">
+            <h3>Team leadership</h3>
+            <p>Organization-wide oversight, planning, interviews, presentations, communication, and support for both technical and non-technical groups.</p>
+          </article>
+          <article class="scope-card">
+            <h3>Mechanical</h3>
+            <p>Three years of involvement with the mechanical committee, alongside an interest in making technical knowledge easier for new members to learn.</p>
+          </article>
+          <article class="scope-card">
+            <h3>Media &amp; branding</h3>
+            <p>Video production, team recaps, promotional material, sponsorship content, merchandise, and a consistent public identity.</p>
+          </article>
+          <article class="scope-card">
+            <h3>Outreach &amp; partnerships</h3>
+            <p>Building relationships with sponsors, brands, school organizations, and other teams while representing 7183 W.A.R. at events.</p>
+          </article>
+        </div>
+      </section>
+
+      <aside class="closing">
+        <div class="closing-inner">
+          <div class="closing-copy">
+            <div class="section-kicker">What comes next</div>
+            <h2>Build the team. Build the future.</h2>
+            <p>Robotics has given me the opportunity to work across engineering, communication, creativity, and leadership. As President, I want to help create an environment where members can learn, contribute, and take ownership of what we build together.</p>
+          </div>
+          <a class="team-link" href="https://Team7183.com" target="_blank" rel="noopener noreferrer">Check Out<br>the Team<span>Team7183.com ↗</span></a>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Oliver Tewalt · 7183 W.A.R.</span>
+      <span>FIRST Robotics Competition · Since 2024</span>
+    </footer>
+  </div>
+</body>
+</html>
